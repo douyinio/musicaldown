@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const k = (key: string) => t(key as Parameters<typeof t>[0]);
+
+const permittedItems = [1, 2, 3];
+const prohibitedItems = [1, 2, 3, 4, 5, 6, 7];
+---
+
+<BaseLayout title={t('terms.metaTitle')} description={t('terms.metaDescription')}>
+  <Header slot="header" />
+
+  <div class="mx-auto max-w-4xl bg-white px-6 py-20 md:py-32">
+    <header class="mb-12 md:mb-16">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+        {t('terms.title')}
+      </h1>
+      <p class="mt-4 text-lg text-[var(--text-secondary)]">
+        {t('terms.effective')}
+      </p>
+    </header>
+
+    <div class="prose prose-lg mx-auto dark:prose-invert prose-a:text-[#d90f45] prose-a:no-underline hover:prose-a:underline">
+      <p>{t('terms.intro')}</p>
+
+      <h2>{t('terms.s1.title')}</h2>
+      <p>{t('terms.s1.text')}</p>
+
+      <h2>{t('terms.s2.title')}</h2>
+      <p>{t('terms.s2.text')}</p>
+
+      <h2>{t('terms.s3.title')}</h2>
+      <p>{t('terms.s3.intro')}</p>
+      <ul>
+        {permittedItems.map((n) => <li>{k(`terms.s3.item${n}`)}</li>)}
+      </ul>
+
+      <h2>{t('terms.s4.title')}</h2>
+      <p>{t('terms.s4.intro')}</p>
+      <ul>
+        {prohibitedItems.map((n) => <li>{k(`terms.s4.item${n}`)}</li>)}
+      </ul>
+
+      <h2>{t('terms.s5.title')}</h2>
+      <p>{t('terms.s5.text')}</p>
+
+      <h2>{t('terms.s6.title')}</h2>
+      <p>{t('terms.s6.text')}</p>
+
+      <h2>{t('terms.s7.title')}</h2>
+      <p>{t('terms.s7.text')}</p>
+
+      <h2>{t('terms.s8.title')}</h2>
+      <p set:html={t('terms.s8.text')} />
+
+      <h2>{t('terms.s9.title')}</h2>
+      <p>{t('terms.s9.text')}</p>
+
+      <h2>{t('terms.s10.title')}</h2>
+      <p>{t('terms.s10.text')}</p>
+
+      <h2>{t('terms.s11.title')}</h2>
+      <p>{t('terms.s11.text')}</p>
+
+      <h2>{t('terms.s12.title')}</h2>
+      <p>{t('terms.s12.text')}</p>
+
+      <h2>{t('terms.s13.title')}</h2>
+      <p>{t('terms.s13.text')}</p>
+
+      <h2>{t('terms.s14.title')}</h2>
+      <p>{t('terms.s14.text')}</p>
+
+      <h2>{t('terms.s15.title')}</h2>
+      <p>{t('terms.s15.text')}</p>
+
+      <h2>{t('terms.s16.title')}</h2>
+      <p set:html={t('terms.s16.text')} />
+    </div>
+  </div>
+
+  <Footer slot="footer" />
+</BaseLayout>
