@@ -1,0 +1,215 @@
+---
+/**
+ * Footer.astro
+ * Responsive localized footer with directory badge carousel
+ * (see DirectoryBadges.astro) and language navigation.
+ */
+
+import {
+  getLangFromUrl,
+  useTranslations,
+  getLocalizedPath,
+  getAlternateLocales,
+} from '../../i18n/utils';
+
+import { languages } from '../../i18n/ui';
+import { legalLabels } from '../../i18n/legal-extra';
+import { getIntentLabels } from '../../i18n/intent-pages';
+import DirectoryBadges from './DirectoryBadges.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentYear = new Date().getFullYear();
+
+const langLinks = getAlternateLocales(Astro.url.pathname);
+
+const intentLabels = getIntentLabels(lang);
+
+// Footer navigation
+const footerColumns = [
+  {
+    title: t('footer.product'),
+    links: [
+      { label: t('nav.home'), href: getLocalizedPath(lang, '/') },
+      { label: t('nav.mp3'), href: getLocalizedPath(lang, '/tiktok-mp3') },
+      { label: intentLabels['tiktok-video-downloader-hd'], href: getLocalizedPath(lang, '/tiktok-video-downloader-hd') },
+      { label: intentLabels['tiktok-no-watermark'], href: getLocalizedPath(lang, '/tiktok-no-watermark') },
+      { label: intentLabels['tiktok-sound-downloader'], href: getLocalizedPath(lang, '/tiktok-sound-downloader') },
+      { label: t('nav.stories'), href: getLocalizedPath(lang, '/download-tiktok-stories') },
+      { label: intentLabels['tiktok-slideshow-downloader'], href: getLocalizedPath(lang, '/tiktok-slideshow-downloader') },
+    ],
+  },
+  {
+    title: t('footer.resources'),
+    links: [
+      { label: t('nav.blog'), href: getLocalizedPath(lang, '/blog') },
+      { label: intentLabels['musically-down'], href: getLocalizedPath(lang, '/musically-down') },
+      { label: intentLabels['download-tiktok-iphone'], href: getLocalizedPath(lang, '/download-tiktok-iphone') },
+      { label: intentLabels['download-tiktok-android'], href: getLocalizedPath(lang, '/download-tiktok-android') },
+      { label: t('nav.about'), href: getLocalizedPath(lang, '/about') },
+      { label: t('nav.x'), href: 'https://t.co/dPzLhVgA0S' },
+    ],
+  },
+  {
+    title: t('footer.company'),
+    links: [
+      { label: t('nav.contact'), href: getLocalizedPath(lang, '/contact') },
+      { label: t('footer.privacyPolicy'), href: getLocalizedPath(lang, '/privacy') },
+      { label: t('footer.termsOfService'), href: getLocalizedPath(lang, '/terms') },
+      { label: legalLabels[lang].dmca, href: getLocalizedPath(lang, '/dmca') },
+      { label: legalLabels[lang].disclaimer, href: getLocalizedPath(lang, '/disclaimer') },
+    ],
+  },
+];
+
+---
+
+<footer class="md-footer relative mt-14 bg-[var(--footer-bg)]">
+
+  <!-- Wave edge: one inline SVG tile (120x24) repeated across the full width.
+       Fill = --footer-bg, so it always matches the footer (light + dark). -->
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    class="pointer-events-none absolute inset-x-0 -top-[23px] h-6 w-full text-[var(--footer-bg)]"
+    xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="none"
+  >
+    <defs>
+      <pattern id="md-footer-wave-tile" width="120" height="24" patternUnits="userSpaceOnUse">
+        <path d="M0 12Q30-2 60 12T120 12V24H0Z" fill="currentColor"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="24" fill="url(#md-footer-wave-tile)"></rect>
+  </svg>
+
+  <!-- Site-name watermark: low opacity, cropped at the bottom, decorative only -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <span
+      class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[28%] select-none whitespace-nowrap font-display font-extrabold leading-none tracking-tight text-white/[0.07]"
+      style="font-size: clamp(3.5rem, 15vw, 14rem);"
+    >
+      MusicallyDown
+    </span>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-6 py-12 md:py-16">
+
+    <!-- Main footer -->
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <a
+          href={getLocalizedPath(lang, '/')}
+          class="inline-flex items-center font-display text-xl font-bold tracking-tight"
+          aria-label="MusicallyDown homepage"
+        >
+          Musically<span class="text-[#fec1d3]">Down</span>
+        </a>
+
+        <p class="mt-3 max-w-xs text-sm leading-6 text-[var(--text-tertiary)]">
+          Download TikTok videos in MP4 and MP3 without watermark.
+          Fast, simple and free.
+        </p>
+         <!-- Directory badges - Infinite RTL Carousel (separate component) -->
+        <DirectoryBadges title="Featured on" />
+      </div>
+
+      <!-- Navigation columns -->
+      {footerColumns.map((column) => (
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+            {column.title}
+          </h3>
+
+          <ul class="mt-4 space-y-3">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-[var(--text-tertiary)] transition-colors hover:text-[var(--text-primary)]"
+                  {...(link.href.startsWith('http') && {
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  })}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+    </div>
+
+   
+
+    <!-- Bottom bar -->
+    <div class="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[var(--border)] pt-8 text-sm text-[var(--text-tertiary)] md:flex-row">
+
+      <!-- Copyright -->
+      <div class="flex flex-col items-center gap-4 md:flex-row md:gap-6">
+
+        <p> &copy; {currentYear}<span set:html={t('footer.copyright')} /></p>
+
+        <!-- Language navigation -->
+        <nav aria-label={t('footer.languages')}>
+          <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {langLinks.map(({ lang: locale, href }) => (
+              <li>
+                <a
+                  href={href}
+                  lang={locale}
+                  hreflang={locale}
+                  data-lang-link={locale}
+                  class:list={[
+                    'transition-colors hover:text-[var(--text-primary)]',
+                    locale === lang && 'font-semibold text-[var(--text-primary)]',
+                  ]}
+                  aria-current={locale === lang ? 'page' : undefined}>
+                  {languages[locale]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+<style is:global>
+  /* Footer colour tokens. Brand indigo (primary-600), deep indigo in dark mode (primary-950). */
+  .md-footer {
+    --footer-bg: var(--color-primary-600);
+    --text-primary: #ffffff;
+    --text-tertiary: rgb(255 255 255 / 0.82);
+    --border: rgb(255 255 255 / 0.2);
+  }
+  .dark .md-footer {
+    --footer-bg: var(--color-primary-950);
+    --text-primary: var(--color-surface-50);
+    --text-tertiary: var(--color-surface-400);
+    --border: rgb(255 255 255 / 0.1);
+  }
+</style>
+
+<!-- Language preference script -->
+<script>
+  // Remember the visitor's explicit language selection
+  document.querySelectorAll<HTMLAnchorElement>('a[data-lang-link]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      const selectedLanguage = anchor.dataset.langLink;
+
+      if (selectedLanguage) {
+        document.cookie =
+          `user-locale=${selectedLanguage}; path=/; max-age=31536000; SameSite=Lax`;
+      }
+    });
+  });
+</script>
