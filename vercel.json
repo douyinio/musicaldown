@@ -1,0 +1,94 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/es/privacy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/es/terms",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/getting-started",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/getting-started",
+      "destination": "/es/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/case-studies/:path*",
+      "destination": "/es/",
+      "permanent": true
+    }
+    
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap-index|sitemap-0)\\.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xsl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/xsl; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src https:;"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
